@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-// TODO: Import constants.dart
-// TODO: Import input_page.dart
+import 'constants.dart';
+import 'input_page.dart';
 
 void main() => runApp(const BMICalculator());
 
@@ -13,16 +13,23 @@ class BMICalculator extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: kBackgroundColor,
-
-        // TODO: Add appBarTheme
-        // backgroundColor: kBackgroundColor
-        // White bold title, centered, no elevation
-
-        // TODO: Add sliderTheme
-        // thumbColor, activeTrackColor: kSliderActiveColor
-        // inactiveTrackColor: kSliderInactiveColor
-        // Custom thumb radius: 15.0
-
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kCardColor,
+          elevation: 0.0,
+          centerTitle: true,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 26.0,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        sliderTheme: SliderThemeData(
+          activeTrackColor: kSliderActiveColor,
+          inactiveTrackColor: kSliderInactiveColor,
+          thumbColor: kSliderActiveColor,
+          thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 15.0),
+          overlayShape: const RoundSliderOverlayShape(overlayRadius: 20.0),
+        ),
       ),
       home: InputPage(),
     );
